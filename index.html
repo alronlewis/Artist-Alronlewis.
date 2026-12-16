@@ -405,10 +405,11 @@
 #alron-intro .intro-grain{position:absolute;inset:0;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
 #alron-intro .intro-center{position:relative;z-index:2;width:min(90%,760px);text-align:center;transform:translateY(0) scale(1);transition:opacity .7s ease,transform .7s ease}
 #alron-intro .intro-mark{width:min(68vw,390px);display:block;margin:0 auto 18px;overflow:visible}
-#alron-intro .intro-zero{fill:none;stroke:url(#infinitySteel);stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;opacity:1;filter:drop-shadow(0 2px 2px rgba(20,25,30,.28)) drop-shadow(0 0 7px rgba(190,205,215,.55));animation:alronZeroDraw 1.55s cubic-bezier(.55,.05,.3,1) .25s forwards,alronZeroFade .75s ease 2.15s forwards}
-#alron-intro .intro-path{fill:none;stroke:url(#infinitySteel);stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;filter:drop-shadow(0 2px 2px rgba(20,25,30,.28)) drop-shadow(0 0 7px rgba(190,205,215,.55));animation:alronDraw 2.35s cubic-bezier(.55,.05,.3,1) 2.15s forwards}#alron-intro .intro-glint{fill:none;stroke:rgba(255,255,255,.62);stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;opacity:.72;animation:alronDraw 3.1s cubic-bezier(.55,.05,.3,1) .35s forwards}#alron-intro.intro-finale .intro-path{stroke:url(#infinitySteel)}
-#alron-intro .intro-name{font:400 clamp(2.5rem,8vw,5.6rem)/1.05 Georgia,serif;letter-spacing:.015em;margin:0;opacity:0;transform:translateY(12px);animation:alronReveal .9s ease 4.55s forwards}
-#alron-intro .intro-tag{font:500 11px Arial,sans-serif;letter-spacing:.36em;margin-top:17px;opacity:0;animation:alronReveal .9s ease 5.15s forwards}
+#alron-intro .intro-path{fill:none;stroke:url(#infinitySteel);stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;filter:drop-shadow(0 2px 2px rgba(20,25,30,.28)) drop-shadow(0 0 7px rgba(190,205,215,.55));animation:alronDraw 1.5s cubic-bezier(.55,.05,.3,1) .25s forwards}
+#alron-intro .intro-glint{fill:none;stroke:rgba(255,255,255,.68);stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;opacity:.78;animation:alronDraw 1.5s cubic-bezier(.55,.05,.3,1) .25s forwards}
+#alron-intro.intro-finale .intro-path{stroke:url(#infinitySteel)}
+#alron-intro .intro-name{font:400 clamp(2.5rem,8vw,5.6rem)/1.05 Georgia,serif;letter-spacing:.015em;margin:0;opacity:0;transform:translateY(12px);animation:alronReveal .9s ease 4.05s forwards}
+#alron-intro .intro-tag{font:500 11px Arial,sans-serif;letter-spacing:.36em;margin-top:17px;opacity:0;animation:alronReveal .9s ease 4.65s forwards}
 #alron-intro .intro-skip{position:absolute;z-index:3;right:22px;top:20px;border:1px solid rgba(30,30,30,.35);background:transparent;color:inherit;padding:9px 13px;border-radius:30px;font:10px Arial,sans-serif;letter-spacing:.16em;cursor:pointer}
 #alron-intro.intro-finale{background:#101010;color:#f4f1e9}
 #alron-intro.intro-finale .intro-paper{opacity:0;transition:opacity 1s ease}
@@ -1318,9 +1319,12 @@ footer a{color:#ddd}
           <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;-1 0" dur="4.8s" repeatCount="indefinite"/>
         </linearGradient>
       </defs>
-      <path class="intro-zero" d="M160 25 C219 25 219 145 160 145 C101 145 101 25 160 25"/>
-      <path class="intro-path" d="M160 85 C121 24 53 26 53 85 C53 144 121 146 160 85 C199 24 267 26 267 85 C267 144 199 146 160 85"/>
-      <path class="intro-glint" d="M160 85 C121 24 53 26 53 85 C53 144 121 146 160 85 C199 24 267 26 267 85 C267 144 199 146 160 85"/>
+      <path class="intro-path" d="M160 25 C219 25 267 52 267 85 C267 118 219 145 160 145 C101 145 53 118 53 85 C53 52 101 25 160 25 Z">
+        <animate attributeName="d" values="M160 25 C219 25 267 52 267 85 C267 118 219 145 160 145 C101 145 53 118 53 85 C53 52 101 25 160 25 Z;M160 85 C121 24 53 26 53 85 C53 144 121 146 160 85 C199 24 267 26 267 85 C267 144 199 146 160 85 Z" begin="1.8s" dur="1.85s" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1" fill="freeze"/>
+      </path>
+      <path class="intro-glint" d="M160 25 C219 25 267 52 267 85 C267 118 219 145 160 145 C101 145 53 118 53 85 C53 52 101 25 160 25 Z">
+        <animate attributeName="d" values="M160 25 C219 25 267 52 267 85 C267 118 219 145 160 145 C101 145 53 118 53 85 C53 52 101 25 160 25 Z;M160 85 C121 24 53 26 53 85 C53 144 121 146 160 85 C199 24 267 26 267 85 C267 144 199 146 160 85 Z" begin="1.8s" dur="1.85s" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1" fill="freeze"/>
+      </path>
     </svg>
     <h1 class="intro-name">Artist Alron Lewis</h1>
     <div class="intro-tag">ZERO TO INFINITE <span style="font-size:1.25em">∞</span></div>
@@ -1695,8 +1699,8 @@ footer a{color:#ddd}
   document.addEventListener("keydown",resumeAfterGesture,true);
   intro.querySelector(".intro-skip").addEventListener("click",function(){ playSfx("enter"); closeIntro(); });
   // Let the logo and name finish, then fade automatically; Skip remains available.
-  window.setTimeout(function(){intro.classList.add("intro-finale");},5900);
-  window.setTimeout(closeIntro,8700);
+  window.setTimeout(function(){intro.classList.add("intro-finale");},5600);
+  window.setTimeout(closeIntro,8300);
 })();
 </script>
 
