@@ -847,7 +847,7 @@ footer a{color:#ddd}
 #alron-intro .intro-number-reel{display:flex;flex-direction:column;align-items:center;animation:alronNumberRoll 2.65s cubic-bezier(.12,.78,.16,1) .15s forwards;color:#c3cbd0;text-shadow:0 2px 3px rgba(0,0,0,.25),0 0 22px rgba(210,225,235,.22);font:400 132px/.98 Georgia,'Times New Roman',serif;letter-spacing:-.07em}
 #alron-intro .intro-number-reel span{height:1em;line-height:1em;display:block}
 #alron-intro .intro-infinity{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;animation:alronInfinityReveal .85s ease 2.65s forwards}
-#alron-intro .intro-infinity .intro-path,#alron-intro .intro-infinity .intro-glint{animation-delay:2.7s}
+#alron-intro .intro-infinity .intro-path{animation:alronDraw 1.5s cubic-bezier(.55,.05,.3,1) 2.7s forwards}#alron-intro .intro-infinity .intro-glint{animation:alronDraw 1.5s cubic-bezier(.55,.05,.3,1) 2.7s forwards}
 @keyframes alronNumberRoll{0%{transform:translateY(0)}72%{transform:translateY(-7em)}88%{transform:translateY(-9em)}100%{transform:translateY(-10em)}}
 @keyframes alronInfinityReveal{to{opacity:1}}
 @media(max-width:600px){#alron-intro .intro-number-stage{height:155px}#alron-intro .intro-number-window{height:126px}#alron-intro .intro-number-reel{font-size:108px}}
