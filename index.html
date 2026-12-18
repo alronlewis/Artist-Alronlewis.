@@ -841,16 +841,14 @@ footer a{color:#ddd}
 @media(prefers-reduced-motion:reduce){#alron-page-transition{transition:none}}
 
 
-/* Precision number-reel countdown into the infinity mark */
+/* Live numeric counter dissolving into the infinity mark */
 #alron-intro .intro-number-stage{position:relative;width:min(68vw,390px);height:190px;margin:0 auto 18px;display:grid;place-items:center}
-#alron-intro .intro-number-window{height:154px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;mask-image:linear-gradient(transparent 0%,#000 19%,#000 81%,transparent 100%)}
-#alron-intro .intro-number-reel{display:flex;flex-direction:column;align-items:center;animation:alronNumberRoll 2.65s cubic-bezier(.12,.78,.16,1) .15s forwards;color:#c3cbd0;text-shadow:0 2px 3px rgba(0,0,0,.25),0 0 22px rgba(210,225,235,.22);font:400 132px/.98 Georgia,'Times New Roman',serif;letter-spacing:-.07em}
-#alron-intro .intro-number-reel span{height:1em;line-height:1em;display:block}
+#alron-intro .intro-number-counter{position:absolute;inset:0;display:grid;place-items:center;color:#c3cbd0;text-shadow:0 2px 3px rgba(0,0,0,.25),0 0 22px rgba(210,225,235,.22);font:400 clamp(5.2rem,18vw,8.2rem)/1 Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums;letter-spacing:-.055em;white-space:nowrap;animation:alronCounterFade .35s ease 2.48s forwards}
 #alron-intro .intro-infinity{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;animation:alronInfinityReveal .85s ease 2.65s forwards}
 #alron-intro .intro-infinity .intro-path{animation:alronDraw 1.5s cubic-bezier(.55,.05,.3,1) 2.7s forwards}#alron-intro .intro-infinity .intro-glint{animation:alronDraw 1.5s cubic-bezier(.55,.05,.3,1) 2.7s forwards}
-@keyframes alronNumberRoll{0%{transform:translateY(0)}72%{transform:translateY(-7em)}88%{transform:translateY(-9em)}100%{transform:translateY(-10em)}}
+@keyframes alronCounterFade{to{opacity:0;transform:scale(1.12);filter:blur(8px)}}
 @keyframes alronInfinityReveal{to{opacity:1}}
-@media(max-width:600px){#alron-intro .intro-number-stage{height:155px}#alron-intro .intro-number-window{height:126px}#alron-intro .intro-number-reel{font-size:108px}}
+@media(max-width:600px){#alron-intro .intro-number-stage{height:155px}#alron-intro .intro-number-counter{font-size:clamp(4.5rem,21vw,6.8rem)}}
 </style>
 
 
@@ -1323,8 +1321,8 @@ footer a{color:#ddd}
   <div class="intro-paper"></div><div class="intro-grain"></div>
   <button class="intro-skip" type="button" aria-label="Skip introduction">SKIP INTRO ×</button>
   <div class="intro-center">
-    <div class="intro-number-stage" aria-label="Numbers counting into infinity">
-      <div class="intro-number-window"><div class="intro-number-reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+    <div class="intro-number-stage" aria-label="Numbers rapidly counting into infinity">
+      <div class="intro-number-counter" aria-live="off">0</div>
       <svg class="intro-mark intro-infinity" viewBox="0 0 320 170" role="img" aria-label="Metallic infinity symbol">
         <defs><linearGradient id="infinitySteel" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#30383e"/><stop offset="16%" stop-color="#dce4e8"/><stop offset="29%" stop-color="#697780"/><stop offset="43%" stop-color="#ffffff"/><stop offset="56%" stop-color="#78858d"/><stop offset="72%" stop-color="#f4f7f8"/><stop offset="88%" stop-color="#89959c"/><stop offset="100%" stop-color="#30383e"/><animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;-1 0" dur="4.8s" repeatCount="indefinite"/></linearGradient></defs>
         <path class="intro-path" d="M160 85 C121 24 53 26 53 85 C53 144 121 146 160 85 C199 24 267 26 267 85 C267 144 199 146 160 85 Z"/>
@@ -1689,6 +1687,20 @@ footer a{color:#ddd}
   }
   if (alreadySeen) { intro.remove(); return; }
   try { sessionStorage.setItem("alronIntroSeen","yes"); } catch(e) {}
+  // A single live counter rapidly advances from zero, eases to a stop, then gives way to infinity.
+  const counter = intro.querySelector(".intro-number-counter");
+  if (counter) {
+    const countStart = performance.now();
+    const countDuration = 2500;
+    const countTarget = 9999;
+    function animateCounter(now) {
+      const progress = Math.min(1, (now - countStart) / countDuration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      counter.textContent = Math.floor(countTarget * eased).toLocaleString("en-IN");
+      if (progress < 1) requestAnimationFrame(animateCounter);
+    }
+    requestAnimationFrame(animateCounter);
+  }
   // Retry automatically on the visitor's first normal interaction if the
   // browser blocks audible autoplay. No separate "tap for sound" prompt.
   let firstGestureHandled = false;
